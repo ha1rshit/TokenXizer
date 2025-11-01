@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TokenXizer - Neo-Brutalist Tokenizer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF3B00", // Vibrant Orange Accent
+                        "background-light": "#e0e0e0",
+                        "background-dark": "#0D1B2A", // Deep Blue
+                        "foreground-light": "#000000",
+                        "foreground-dark": "#E0E1DD", // Off-white
+                        "border-dark": "#415A77",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    borderWidth: {
+                        'DEFAULT': '2px',
+                        '0': '0',
+                        '2': '2px',
+                        '3': '3px',
+                        '4': '4px',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .neo-brutalist-button {
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s ease-in-out;
+        }
+        .dark .neo-brutalist-button {
+            border-color: #415A77;
+            box-shadow: 4px 4px 0px #415A77;
+        }
+        .neo-brutalist-button:hover {
+            box-shadow: 2px 2px 0px #000;
+            transform: translate(2px, 2px);
+        }
+        .dark .neo-brutalist-button:hover {
+            box-shadow: 2px 2px 0px #415A77;
+        }
+        .neo-brutalist-card {
+            border: 2px solid #000;
+        }
+        .dark .neo-brutalist-card {
+            border-color: #415A77;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-foreground-light dark:text-foreground-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-20 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark px-6 py-4 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-3xl text-primary">token</span>
+<h2 class="text-2xl font-bold tracking-tighter">TokenXizer</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-6">
+<a class="text-base font-medium hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="#how-it-works">How It Works</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="#try-now">Try Now</a>
+</div>
+<a href="tokenizer.html" class="neo-brutalist-button flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden h-10 px-5 bg-primary text-black dark:text-foreground-dark text-sm font-bold">
+<span class="truncate">Start Tokenizing</span>
+</a>
+</div>
+<div class="md:hidden">
+<button class="neo-brutalist-button flex items-center justify-center h-10 w-10 bg-primary text-black dark:text-foreground-dark hamburger-menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Navigation -->
+<div class="mobile-nav hidden md:hidden bg-background-light dark:bg-background-dark border-b-2 border-black dark:border-border-dark px-6 py-4">
+<div class="flex flex-col gap-4">
+<a class="text-base font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="#how-it-works">How It Works</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="#try-now">Try Now</a>
+</div>
+</div>
+<main class="flex-1">
+<!-- Hero Section -->
+<div class="text-center px-4 py-20 md:py-32">
+<div class="max-w-4xl mx-auto">
+<h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-4 text-foreground-light dark:text-foreground-dark fade-animation">
+    TokenXizer
+</h1>
+<h2 class="text-lg md:text-xl max-w-2xl mx-auto mb-8 text-foreground-light/80 dark:text-foreground-dark/80">
+    Visualize and understand LLM tokenization. A raw, powerful tool for developers and prompt engineers. No frills, just tokens.
+</h2>
+<a class="neo-brutalist-button inline-flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden h-14 px-8 bg-primary text-black dark:text-foreground-dark text-lg font-bold fade-animation" href="#try-now">
+    <span class="truncate">Start Tokenizing Now</span>
+</a>
+</div>
+</div>
+
+<!-- Features Section -->
+<section id="features" class="px-6 py-16 md:py-24 bg-background-light/50 dark:bg-background-dark/50">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Key Features</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="neo-brutalist-card p-6">
+                <h3 class="text-xl font-bold mb-3">Real-time Tokenization</h3>
+                <p class="text-foreground-light/80 dark:text-foreground-dark/80">See how your text is tokenized in real-time as you type, with support for multiple models.</p>
+            </div>
+            <div class="neo-brutalist-card p-6">
+                <h3 class="text-xl font-bold mb-3">Token Visualization</h3>
+                <p class="text-foreground-light/80 dark:text-foreground-dark/80">Color-coded tokens make it easy to understand how your text is being processed.</p>
+            </div>
+            <div class="neo-brutalist-card p-6">
+                <h3 class="text-xl font-bold mb-3">Model Comparison</h3>
+                <p class="text-foreground-light/80 dark:text-foreground-dark/80">Compare how different language models tokenize the same text.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="px-6 py-16 md:py-24">
+    <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">How It Works</h2>
+        <div class="space-y-8">
+            <div class="flex items-start gap-4">
+                <div class="bg-primary text-black w-8 h-8 flex-shrink-0 flex items-center justify-center font-bold">1</div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2">Enter Your Text</h3>
+                    <p class="text-foreground-light/80 dark:text-foreground-dark/80">Type or paste any text into the input field to see how it gets tokenized.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="bg-primary text-black w-8 h-8 flex-shrink-0 flex items-center justify-center font-bold">2</div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2">View Tokenization</h3>
+                    <p class="text-foreground-light/80 dark:text-foreground-dark/80">Watch as your text is broken down into tokens in real-time.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="bg-primary text-black w-8 h-8 flex-shrink-0 flex items-center justify-center font-bold">3</div>
+                <div>
+                    <h3 class="text-xl font-bold mb-2">Analyze & Optimize</h3>
+                    <p class="text-foreground-light/80 dark:text-foreground-dark/80">Use the insights to optimize your prompts and understand token usage.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Try Now Section -->
+<section id="try-now" class="px-6 py-16 md:py-24 bg-primary">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Get Started?</h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto">Experience the power of visual tokenization and take your prompt engineering to the next level.</p>
+        <a href="tokenizer.html" class="neo-brutalist-button inline-flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden h-14 px-8 bg-black text-primary text-lg font-bold">
+            <span class="truncate">Try Tokenizer Now</span>
+        </a>
+    </div>
+</section>
+<div class="px-4 py-16 md:py-24 border-y-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-12">
+<h1 class="text-4xl md:text-5xl font-bold tracking-tighter fade-animation">
+                                        Understanding LLM Tokens
+                                    </h1>
+<p class="text-base md:text-lg max-w-3xl mx-auto mt-4 text-foreground-light/80 dark:text-foreground-dark/80">
+                                        Tokenization is the foundational step for any Large Language Model. It's the process of converting text into smaller units, or 'tokens,' that the model can understand. Visualizing this process is key to optimizing prompts, managing costs, and gaining a deeper insight into how AI comprehends language.
+                                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="neo-brutalist-card flex flex-col gap-4 p-6 bg-background-light dark:bg-background-dark">
+<span class="material-symbols-outlined text-4xl text-primary">visibility</span>
+<div class="flex flex-col gap-1">
+<h2 class="text-xl font-bold">Instant Visualization</h2>
+<p class="text-sm text-foreground-light/80 dark:text-foreground-dark/80">Paste your text and immediately see how it's segmented into tokens by different models.</p>
+</div>
+</div>
+<div class="neo-brutalist-card flex flex-col gap-4 p-6 bg-background-light dark:bg-background-dark">
+<span class="material-symbols-outlined text-4xl text-primary">payments</span>
+<div class="flex flex-col gap-1">
+<h2 class="text-xl font-bold">Cost Estimation</h2>
+<p class="text-sm text-foreground-light/80 dark:text-foreground-dark/80">Understand the token count to better predict API costs for your applications.</p>
+</div>
+</div>
+<div class="neo-brutalist-card flex flex-col gap-4 p-6 bg-background-light dark:bg-background-dark">
+<span class="material-symbols-outlined text-4xl text-primary">auto_fix_high</span>
+<div class="flex flex-col gap-1">
+<h2 class="text-xl font-bold">Prompt Optimization</h2>
+<p class="text-sm text-foreground-light/80 dark:text-foreground-dark/80">Refine your prompts by seeing exactly how they are interpreted by the model.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-20 md:py-28 bg-primary">
+<div class="max-w-4xl mx-auto text-center">
+<h1 class="text-4xl md:text-5xl font-bold tracking-tighter text-black dark:text-foreground-dark">
+                                    Ready to dive in? Use our free tokenizer.
+                                </h1>
+<div class="mt-8">
+<button class="neo-brutalist-button inline-flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden h-14 px-8 bg-black dark:bg-background-dark text-primary text-lg font-bold">
+<span class="truncate">Try the Tokenizer</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="flex flex-col gap-8 px-5 py-10 border-t-2 border-black dark:border-border-dark text-center">
+<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+<a class="text-base font-medium hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-base font-medium hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex justify-center gap-6">
+<a class="hover:text-primary transition-colors" href="https://x.com/harshitpraj" target="_blank" rel="noopener noreferrer">
+<svg class="feather feather-twitter" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+</svg>
+</a>
+<a class="hover:text-primary transition-colors" href="https://github.com/ha1rshit" target="_blank" rel="noopener noreferrer">
+<svg class="feather feather-github" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+</svg>
+</a>
+<a class="hover:text-primary transition-colors" href="https://www.linkedin.com/in/harshit-praj/" target="_blank" rel="noopener noreferrer">
+<svg class="feather feather-linkedin" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+<rect height="12" width="4" x="2" y="9"></rect>
+<circle cx="4" cy="4" r="2"></circle>
+</svg>
+</a>
+</div>
+<p class="text-base text-foreground-light/60 dark:text-foreground-dark/60">© 2024 TokenXizer</p>
+</footer>
+</div>
+</div>
+</div>
+</div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.initHamburgerMenu();
+        });
+    </script>
+</body></html>

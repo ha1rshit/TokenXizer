@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tools · TokenXizer - Neo-Brutalist Tokenizer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF3B00", // Vibrant Orange Accent
+                        Reverse
+                        Export JSON
+                        "background-light": "#e0e0e0",
+                        "background-dark": "#0D1B2A", // Deep Blue
+                        "foreground-light": "#000000",
+                        "foreground-dark": "#E0E1DD", // Off-white
+                        "border-dark": "#415A77",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    borderWidth: {
+                        'DEFAULT': '2px',
+                        '0': '0',
+                        '2': '2px',
+                        '3': '3px',
+                        '4': '4px',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .neo-brutalist-button {
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s ease-in-out;
+        }
+        .dark .neo-brutalist-button {
+            border-color: #415A77;
+            box-shadow: 4px 4px 0px #415A77;
+        }
+        .neo-brutalist-button:hover {
+            box-shadow: 2px 2px 0px #000;
+            transform: translate(2px, 2px);
+        }
+        .dark .neo-brutalist-button:hover {
+            box-shadow: 2px 2px 0px #415A77;
+        }
+        .neo-brutalist-card {
+            border: 2px solid #000;
+        }
+        .dark .neo-brutalist-card {
+            border-color: #415A77;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-foreground-light dark:text-foreground-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 md:px-10 lg:px-20 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap border-b-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark px-6 py-4 sticky top-0 z-10">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-3xl text-primary">build</span>
+                            <h2 class="text-2xl font-bold tracking-tighter">TokenXizer Tools</h2>
+                        </div>
+                        <div class="hidden md:flex flex-1 justify-end gap-8">
+                            <div class="flex items-center gap-6">
+                                <a class="text-base font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                                <a class="text-base font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+                                <a class="text-base font-medium hover:text-primary transition-colors" href="tools.html">Tools</a>
+                            </div>
+                        </div>
+                        <div class="md:hidden">
+                            <button class="neo-brutalist-button flex items-center justify-center h-10 w-10 bg-primary text-black dark:text-foreground-dark hamburger-menu">
+                                <span class="material-symbols-outlined">menu</span>
+                            </button>
+                        </div>
+                    </header>
+                    <!-- Mobile Navigation -->
+                    <div class="mobile-nav hidden md:hidden bg-background-light dark:bg-background-dark border-b-2 border-black dark:border-border-dark px-6 py-4">
+                        <div class="flex flex-col gap-4">
+                            <a class="text-base font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                            <a class="text-base font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+                            <a class="text-base font-medium hover:text-primary transition-colors" href="tools.html">Tools</a>
+                        </div>
+                    </div>
+                    <main class="flex-1 py-6">
+                        <div class="text-center mb-8">
+                            <h1 class="text-4xl md:text-5xl font-bold tracking-tighter mb-4">Text Manipulation Tools</h1>
+                            <p class="text-lg max-w-2xl mx-auto">A collection of 50+ utilities to analyze, transform, and format your text.</p>
+                        </div>
+                        <div class="neo-brutalist-card p-6 bg-background-light dark:bg-background-dark mb-6">
+                            <h3 class="text-xl font-bold mb-4">Input / Output</h3>
+                            <textarea id="tools-text-area" class="w-full h-32 p-3 border-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark resize-none focus:outline-none" placeholder="Paste your text here..."></textarea>
+                            <div class="flex gap-2 mt-4">
+                                <button id="tools-clear-btn" class="neo-brutalist-button flex-1 py-2 px-4 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold">Clear</button>
+                                <button id="tools-copy-btn" class="neo-brutalist-button flex-1 py-2 px-4 bg-primary text-black dark:text-foreground-dark font-bold">Copy</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 tools-categories">
+                            <!-- Analysis Tools -->
+                            <div class="neo-brutalist-card p-6 bg-background-light dark:bg-background-dark">
+                                <h3 class="text-xl font-bold mb-4">Analysis</h3>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button data-tool="countWords" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Count Words</button>
+                                    <button data-tool="countChars" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Count Chars</button>
+                                    <button data-tool="countLines" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Count Lines</button>
+                                    <button data-tool="topTokens" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Top 10 Words</button>
+                                    <button data-tool="freqMap" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Word Frequency</button>
+                                    <button data-tool="highlightLong" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Highlight Long</button>
+                                </div>
+                            </div>
+                            <!-- Transformation Tools -->
+                            <div class="neo-brutalist-card p-6 bg-background-light dark:bg-background-dark">
+                                <h3 class="text-xl font-bold mb-4">Transformation</h3>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button data-tool="upper" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">UPPERCASE</button>
+                                    <button data-tool="lower" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">lowercase</button>
+                                    <button data-tool="title" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Title Case</button>
+                                    <button data-tool="sentence" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Sentence Case</button>
+                                    <button data-tool="toggleCase" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Toggle Case</button>
+                                    <button data-tool="removePunct" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Remove Punct</button>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <footer class="flex flex-col gap-4 px-5 py-6 border-t-2 border-black dark:border-border-dark text-center">
+                        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                            <a class="text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                            <a class="text-sm font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+                            <a class="text-sm font-medium hover:text-primary transition-colors" href="tools.html">Tools</a>
+                        </div>
+                        <p class="text-sm text-foreground-light/60 dark:text-foreground-dark/60">© 2024 TokenXizer</p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script src="tools.js"></script>
+</body>
+</html>

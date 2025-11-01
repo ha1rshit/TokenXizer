@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tokenizer · TokenXizer - Neo-Brutalist Tokenizer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FF3B00", // Vibrant Orange Accent
+                        "background-light": "#e0e0e0",
+                        "background-dark": "#0D1B2A", // Deep Blue
+                        "foreground-light": "#000000",
+                        "foreground-dark": "#E0E1DD", // Off-white
+                        "border-dark": "#415A77",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "9999px"
+                    },
+                    borderWidth: {
+                        'DEFAULT': '2px',
+                        '0': '0',
+                        '2': '2px',
+                        '3': '3px',
+                        '4': '4px',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .neo-brutalist-button {
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s ease-in-out;
+        }
+        .dark .neo-brutalist-button {
+            border-color: #415A77;
+            box-shadow: 4px 4px 0px #415A77;
+        }
+        .neo-brutalist-button:hover {
+            box-shadow: 2px 2px 0px #000;
+            transform: translate(2px, 2px);
+        }
+        .dark .neo-brutalist-button:hover {
+            box-shadow: 2px 2px 0px #415A77;
+        }
+        .neo-brutalist-card {
+            border: 2px solid #000;
+        }
+        .dark .neo-brutalist-card {
+            border-color: #415A77;
+        }
+        .token {
+            display: inline-block;
+            padding: 2px 4px;
+            margin: 2px;
+            border-radius: 3px;
+            background: var(--accent-2);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-foreground-light dark:text-foreground-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 md:px-10 lg:px-20 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap border-b-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark px-6 py-4 sticky top-0 z-10">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-3xl text-primary">token</span>
+                            <h2 class="text-2xl font-bold tracking-tighter">TokenXizer</h2>
+                        </div>
+                        <div class="hidden md:flex flex-1 justify-end gap-8">
+                            <div class="flex items-center gap-6">
+                                <a class="text-base font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                                <a class="text-base font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+                                <a class="text-base font-medium hover:text-primary transition-colors" href="tools.html">Tools</a>
+                            </div>
+                        </div>
+                        <div class="md:hidden">
+                            <button class="neo-brutalist-button flex items-center justify-center h-10 w-10 bg-primary text-black dark:text-foreground-dark hamburger-menu">
+                                <span class="material-symbols-outlined">menu</span>
+                            </button>
+                        </div>
+                    </header>
+                    <!-- Mobile Navigation -->
+                    <div class="mobile-nav hidden md:hidden bg-background-light dark:bg-background-dark border-b-2 border-black dark:border-border-dark px-6 py-4">
+                        <div class="flex flex-col gap-4">
+                            <a class="text-base font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                            <a class="text-base font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+                            <a class="text-base font-medium hover:text-primary transition-colors" href="tools.html">Tools</a>
+                        </div>
+                    </div>
+                    <main class="flex-1 py-6">
+                        <div class="flex flex-col lg:flex-row gap-6">
+                            <div class="flex-1 flex flex-col gap-6">
+                                <!-- Left Panel: Input -->
+                                <aside class="neo-brutalist-card flex-1 p-6 bg-background-light dark:bg-background-dark">
+                                    <h3 class="text-xl font-bold mb-4">Input</h3>
+                                    <label class="block mb-2 font-medium">Text or paste your prompt</label>
+                                    <textarea id="text-input" class="w-full h-48 p-3 border-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark resize-none focus:outline-none" placeholder="Paste text or open a file..."></textarea>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                        <div>
+                                            <label for="model-select" class="block mb-1 font-medium">Model</label>
+                                            <select id="model-select" class="w-full p-2 border-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark">
+                                                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                                                <option value="gpt-4">GPT-4</option>
+                                                <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                                                <option value="claude-3-opus">Claude 3 Opus</option>
+                                                <option value="claude-3-sonnet">Claude 3 Sonnet</option>
+                                                <option value="claude-3-haiku">Claude 3 Haiku</option>
+                                                <option value="llama-2-7b">Llama 2 7B</option>
+                                                <option value="llama-2-13b">Llama 2 13B</option>
+                                                <option value="llama-2-70b">Llama 2 70B</option>
+                                                <option value="mistral-7b">Mistral 7B</option>
+                                                <option value="gemma-7b">Gemma 7B</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="presets" class="block mb-1 font-medium">Presets</label>
+                                            <select id="presets" class="w-full p-2 border-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark">
+                                                <option value="">— select preset —</option>
+                                                <option value="short_prompt">Short prompt</option>
+                                                <option value="long_prompt">Long prompt</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 mt-4">
+                                        <button id="tokenize-btn" class="neo-brutalist-button flex-1 py-2 px-4 bg-primary text-black dark:text-foreground-dark font-bold">Tokenize</button>
+                                        <button id="clear-btn" class="neo-brutalist-button flex-1 py-2 px-4 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold">Clear</button>
+                                    </div>
+                                    <div class="flex gap-2 mt-2">
+                                        <input type="file" id="file-input" class="hidden" />
+                                        <button id="upload-btn" class="neo-brutalist-button flex-1 py-2 px-4 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold">Upload File</button>
+                                        <button id="copy-btn" class="neo-brutalist-button flex-1 py-2 px-4 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold">Copy Tokens</button>
+                                    </div>
+                                    <div class="mt-4 space-y-2">
+                                        <label class="flex items-center">
+                                            <input id="show-ids" type="checkbox" class="mr-2" />
+                                            <span class="text-sm font-medium">Show token IDs</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input id="preserve-spaces" type="checkbox" class="mr-2" />
+                                            <span class="text-sm font-medium">Preserve spaces</span>
+                                        </label>
+                                    </div>
+                                </aside>
+                                <!-- Right Panel: Output -->
+                                <section class="neo-brutalist-card flex-1 p-6 bg-background-light dark:bg-background-dark">
+                                    <div class="flex justify-between mb-4 text-sm">
+                                        <div>Token count: <span id="token-count">0</span></div>
+                                        <div>Chunks: <span id="chunk-count">0</span></div>
+                                        <div>Estimate: <span id="cost-estimate">—</span></div>
+                                    </div>
+                                    <div id="tokens-display" class="h-64 p-4 border-2 border-dashed border-black dark:border-border-dark bg-background-light dark:bg-background-dark overflow-auto"></div>
+                                    <div class="mt-4 flex gap-2">
+                                        <label for="chunk-size" class="flex-1">
+                                            <input id="chunk-size" type="number" value="512" min="1" class="w-full p-2 border-2 border-black dark:border-border-dark bg-background-light dark:bg-background-dark" />
+                                            <span class="text-sm font-medium">Chunk size</span>
+                                        </label>
+                                        <button id="chunk-btn" class="neo-brutalist-button py-2 px-4 bg-primary text-black dark:text-foreground-dark font-bold">Chunk</button>
+                                        <button id="export-btn" class="neo-brutalist-button py-2 px-4 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold">Export JSON</button>
+                                        <button id="history-btn" class="neo-brutalist-button py-2 px-4 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold">History</button>
+                                    </div>
+                                </section>
+                            </div>
+                            <!-- Tools Section -->
+                            <aside class="neo-brutalist-card flex-1 p-6 bg-background-light dark:bg-background-dark">
+                                <h3 class="text-xl font-bold mb-4">Tools</h3>
+                                <div id="tools-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                    <button data-tool="countWords" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Word Count</button>
+                                    <button data-tool="countChars" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Char Count</button>
+                                    <button data-tool="upper" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">UPPER</button>
+                                    <button data-tool="lower" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">lower</button>
+                                    <button data-tool="title" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Title Case</button>
+                                    <button data-tool="uniqueTokens" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Unique</button>
+                                    <button data-tool="sortAlpha" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Sort A-Z</button>
+                                    <button data-tool="shuffle" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Shuffle</button>
+                                    <button data-tool="reverseTokens" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Reverse</button>
+                                    <button data-tool="exportJSON" class="neo-brutalist-button py-2 px-3 bg-background-light dark:bg-background-dark text-foreground-light dark:text-foreground-dark font-bold text-xs">Export JSON</button>
+                                </div>
+                            </aside>
+                        </div>
+                    </main>
+                    <footer class="flex flex-col gap-4 px-5 py-6 border-t-2 border-black dark:border-border-dark text-center">
+                        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                            <a class="text-sm font-medium hover:text-primary transition-colors" href="index.html">Home</a>
+                            <a class="text-sm font-medium hover:text-primary transition-colors" href="tokenizer.html">Tokenizer</a>
+                            <a class="text-sm font-medium hover:text-primary transition-colors" href="tools.html">Tools</a>
+                        </div>
+                        <p class="text-sm text-foreground-light/60 dark:text-foreground-dark/60">© 2024 TokenXizer</p>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+    <script src="tokenizer.js"></script>
+</body>
+</html>
